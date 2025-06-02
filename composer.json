@@ -1,15 +1,29 @@
 {
-  "name": "quickbooks/payments-sdk",
-  "description": "The Official PHP SDK for QuickBooks Online Payments API",
+  "name": "adminui/quickbooks-payments-sdk",
+  "description": "PHP SDK for QuickBooks Online Payments API with Guzzle 7+ support",
   "type": "library",
-  "keywords": ["api", "http", "rest", "quickbooks payments", "smallbusiness"],
+  "keywords": [
+    "api",
+    "http",
+    "rest",
+    "quickbooks payments",
+    "smallbusiness"
+  ],
   "license": "Apache-2.0",
   "homepage": "http://developer.intuit.com",
   "authors": [
-   {
-       "name": "hlu2",
-       "email": "Hao_Lu@intuit.com"
-   }
+    {
+      "name": "hlu2",
+      "email": "Hao_Lu@intuit.com"
+    },
+    {
+      "name": "Kenny Turner",
+      "email": "k.turner@evomark.co.uk"
+    },
+    {
+      "name": "Craig Riley",
+      "email": "c.riley@evomark.co.uk"
+    }
   ],
   "autoload": {
     "psr-4": {
@@ -22,10 +36,10 @@
     }
   },
   "require-dev": {
-    "phpunit/phpunit": "^8"
+    "phpunit/phpunit": ">=8"
   },
   "require": {
-    "guzzlehttp/guzzle": "^6.3",
-    "psr/log": "^1.0.1"
+    "guzzlehttp/guzzle": "^7.0",
+    "psr/log": "^3.0.0"
   }
 }

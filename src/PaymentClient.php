@@ -1,4 +1,5 @@
 <?php
+
 namespace QuickBooksOnline\Payments;
 
 use QuickBooksOnline\Payments\Operations\OperationsConverter;
@@ -54,9 +55,9 @@ class PaymentClient
 
     public function __construct(array $context = null)
     {
-        if(isset($context) && !empty($context)){
+        if (isset($context) && !empty($context)) {
             $this->context = new ClientContext($context);
-        }else{
+        } else {
             $this->context = new ClientContext();
         }
         $this->httpClient = ClientFactory::buildCurlClient();
@@ -69,7 +70,7 @@ class PaymentClient
      * @param RequestInterface $request The request to be sent
      * @param InterceptorInterface $interceptor for this request/response. Optional.
      */
-    public function send(RequestInterface $request, InterceptorInterface $interceptor = null) : ResponseInterface
+    public function send(RequestInterface $request, InterceptorInterface $interceptor = null): ResponseInterface
     {
         if (isset($interceptor)) {
             $interceptor->before($request, $this);
@@ -85,14 +86,13 @@ class PaymentClient
         }
     }
 
-    public function charge(Charge $charge, string $requestId = "") : ResponseInterface
+    public function charge(Charge $charge, string $requestId = ""): ResponseInterface
     {
         if (empty($requestId)) {
             $requestId = ClientContext::generateRequestID();
         }
         $request = ChargeOperations::createChargeRequest($charge, $requestId, $this->getContext());
 
-        $response = $this->httpClient->send($request);
         $this->before($request, $this);
         $response = $this->httpClient->send($request);
         $this->after($response, $this);
@@ -100,14 +100,13 @@ class PaymentClient
         return $response;
     }
 
-    public function voidChargeTransaction(string $chargeRequestId, string $requestId = "") : ResponseInterface
+    public function voidChargeTransaction(string $chargeRequestId, string $requestId = ""): ResponseInterface
     {
         if (empty($requestId)) {
             $requestId = ClientContext::generateRequestID();
         }
         $request = ChargeOperations::voidTransaction($chargeRequestId, $requestId, $this->getContext());
 
-        $this->httpClient->send($request);
         $this->before($request, $this);
         $response = $this->httpClient->send($request);
         $this->after($response, $this);
@@ -115,7 +114,7 @@ class PaymentClient
         return $response;
     }
 
-    public function retrieveCharge(string $chargeId, string $requestId = "") : ResponseInterface
+    public function retrieveCharge(string $chargeId, string $requestId = ""): ResponseInterface
     {
         if (empty($requestId)) {
             $requestId = ClientContext::generateRequestID();
@@ -129,7 +128,7 @@ class PaymentClient
         return $response;
     }
 
-    public function captureCharge(Charge $charge, string $chargeId, string $requestId = "") : ResponseInterface
+    public function captureCharge(Charge $charge, string $chargeId, string $requestId = ""): ResponseInterface
     {
         if (empty($requestId)) {
             $requestId = ClientContext::generateRequestID();
@@ -143,7 +142,7 @@ class PaymentClient
         return $response;
     }
 
-    public function refundCharge(Charge $charge, string $chargeId, string $requestId = "") : ResponseInterface
+    public function refundCharge(Charge $charge, string $chargeId, string $requestId = ""): ResponseInterface
     {
         if (empty($requestId)) {
             $requestId = ClientContext::generateRequestID();
@@ -416,12 +415,12 @@ class PaymentClient
     }
 
     /**
-    * Set the URL for the API. It is either https://sandbox.api.intuit.com or
-    *  "https://api.intuit.com"
-    */
+     * Set the URL for the API. It is either https://sandbox.api.intuit.com or
+     *  "https://api.intuit.com"
+     */
     public function setUrl(string $url)
     {
-        if (!isset($url) || is_empty($url)) {
+        if (!isset($url) || empty($url)) {
             throw new \RuntimeException("Set empty base url for Payments API.");
         }
         $this->context->setBaseUrl($url);
